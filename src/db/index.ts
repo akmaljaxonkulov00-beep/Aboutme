@@ -39,11 +39,15 @@ async function initDatabase(): Promise<AppDatabase> {
         "DATABASE_MODE=postgres requires DATABASE_URL to be configured."
       );
     }
+    const isLocalHost =
+      env.databaseUrl.includes("localhost") ||
+      env.databaseUrl.includes("127.0.0.1");
     const client = postgres(env.databaseUrl, {
       max: 10,
       idle_timeout: 20,
       connect_timeout: 15,
       prepare: false,
+      ...(isLocalHost ? {} : { ssl: "require" }),
     });
     const db = drizzlePostgres(client, { schema }) as unknown as AppDatabase;
     await client.unsafe(BOOTSTRAP_SQL);
