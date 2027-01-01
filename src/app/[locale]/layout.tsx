@@ -1,5 +1,7 @@
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
+import { getSession } from "@/lib/auth";
+import { getEnv } from "@/lib/env";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { VisitorWelcomeModal } from "@/components/VisitorWelcomeModal";
@@ -23,11 +25,13 @@ export default async function LocaleLayout({
   }
 
   const messages = getMessages(locale);
-  const [settings, totalViews, cookieStore] = await Promise.all([
+  const [settings, totalViews, cookieStore, session] = await Promise.all([
     getAllSettings(),
     getTotalPublicViews(),
     cookies(),
+    getSession(),
   ]);
+  const env = getEnv();
   const visitorAck = cookieStore.get("aj_visitor_ack")?.value === "1";
 
   return (
@@ -36,6 +40,12 @@ export default async function LocaleLayout({
         locale={locale}
         messages={messages}
         ownerName={settings.general.ownerName}
+        oauthConfigured={env.isGoogleOAuthConfigured}
+        user={{
+          authenticated: Boolean(session),
+          role: session?.role ?? null,
+          displayName: session?.displayName ?? null,
+        }}
       />
       <main className="flex-1 pt-20 sm:pt-24">{children}</main>
       <Footer

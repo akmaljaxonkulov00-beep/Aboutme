@@ -24,6 +24,8 @@ export interface Messages {
     menu: string;
     close: string;
     admin: string;
+    signIn: string;
+    signOut: string;
   };
   common: {
     comingSoon: string;
@@ -275,6 +277,8 @@ const uz: Messages = {
     menu: "Menyu",
     close: "Yopish",
     admin: "Admin",
+    signIn: "Google orqali kirish",
+    signOut: "Chiqish",
   },
   common: {
     comingSoon: "Ma’lumot tez orada joylashtiriladi",
@@ -538,6 +542,8 @@ const ru: Messages = {
     menu: "Меню",
     close: "Закрыть",
     admin: "Админ",
+    signIn: "Войти через Google",
+    signOut: "Выйти",
   },
   common: {
     comingSoon: "Информация скоро будет добавлена",
@@ -800,6 +806,8 @@ const en: Messages = {
     menu: "Menu",
     close: "Close",
     admin: "Admin",
+    signIn: "Sign in with Google",
+    signOut: "Sign out",
   },
   common: {
     comingSoon: "Content will be published soon",
