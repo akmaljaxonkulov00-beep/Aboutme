@@ -22,6 +22,7 @@ interface GuestbookClientProps {
     displayName: string | null;
   };
   oauthConfigured: boolean;
+  devLoginAvailable?: boolean;
   authError?: string | null;
 }
 
@@ -31,6 +32,7 @@ export function GuestbookClient({
   initialEntries,
   initialAuth,
   oauthConfigured,
+  devLoginAvailable = false,
   authError,
 }: GuestbookClientProps) {
   const [auth, setAuth] = useState(initialAuth);
@@ -120,8 +122,18 @@ export function GuestbookClient({
                 {messages.guestbook.signInWithGoogle}
               </a>
             ) : (
-              <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 text-xs sm:text-sm text-amber-200">
-                {messages.guestbook.oauthNotConfigured}
+              <div className="space-y-3">
+                <div className="p-4 rounded-xl border border-amber-500/30 bg-amber-500/10 text-xs sm:text-sm text-amber-200">
+                  {messages.guestbook.oauthNotConfigured}
+                </div>
+                {devLoginAvailable && (
+                  <a
+                    href={`/api/auth/dev-login?intent=guestbook&returnTo=${encodeURIComponent(`/${locale}/guestbook`)}`}
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-[#c9a24b]/40 bg-[#c9a24b]/10 text-[#e6cb85] hover:bg-[#c9a24b]/20 transition text-sm"
+                  >
+                    Lokal sinov uchun kirish (dev)
+                  </a>
+                )}
               </div>
             )}
           </div>

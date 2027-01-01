@@ -98,6 +98,15 @@ export default async function AdminLoginPage({
               variables ga qo‘shing.
             </p>
           )}
+
+          {!env.isGoogleOAuthConfigured && !env.isProd && (
+            <a
+              href="/api/auth/dev-login?intent=admin&returnTo=/admin"
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-[#c9a24b]/40 bg-[#c9a24b]/10 text-[#e6cb85] hover:bg-[#c9a24b]/20 transition text-sm"
+            >
+              Lokal admin sifatida kirish (dev)
+            </a>
+          )}
         </div>
 
         <div className="pt-2 text-center">

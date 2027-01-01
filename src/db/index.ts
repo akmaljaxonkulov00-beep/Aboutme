@@ -42,11 +42,16 @@ async function initDatabase(): Promise<AppDatabase> {
     const isLocalHost =
       env.databaseUrl.includes("localhost") ||
       env.databaseUrl.includes("127.0.0.1");
+    // max_pipeline: 1 is REQUIRED for transaction poolers (e.g. Supabase :6543).
+    // With pipelining enabled, concurrent queries on one connection hang forever.
     const client = postgres(env.databaseUrl, {
-      max: 10,
+      max: 6,
+      max_pipeline: 1,
       idle_timeout: 20,
       connect_timeout: 15,
+      max_lifetime: 60 * 10,
       prepare: false,
+      connection: { statement_timeout: 20000 },
       ...(isLocalHost ? {} : { ssl: "require" }),
     });
     const db = drizzlePostgres(client, { schema }) as unknown as AppDatabase;
