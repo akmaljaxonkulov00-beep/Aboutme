@@ -71,6 +71,7 @@ export default async function GuestbookPage({
           displayName: session?.displayName || null,
         }}
         oauthConfigured={env.isGoogleOAuthConfigured}
+        devLoginAvailable={!env.isProd && !env.isGoogleOAuthConfigured}
         authError={sp.authError || null}
       />
     </div>
